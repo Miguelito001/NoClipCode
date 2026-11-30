@@ -36,6 +36,7 @@ import {
   FileJson2,
   Images,
   FileSearch,
+  MonitorCog,
 } from "lucide-react";
 
 export type ToolCategory =
@@ -62,6 +63,7 @@ export interface Tool {
 }
 
 export const tools: Tool[] = [
+  { href: "/meu-sistema", title: "Meu sistema", label: "Meu sistema", description: "Veja sistema, navegador, hardware, IP público e região aproximada", icon: MonitorCog, color: "text-cyan-400", category: "Rede", keywords: ["sistema", "hardware", "navegador", "ip", "gpu", "diagnóstico", "device"] },
   { href: "/crop-imagem", title: "Recortar Imagem", label: "Recortar Imagem", description: "Recorte, reposicione e gire imagens localmente", icon: ImageDown, color: "text-yellow-400", category: "Arquivos", keywords: ["crop", "recorte", "imagem", "proporção"] },
   { href: "/watermark-imagem", title: "Marca-d'água em Imagem", label: "Marca-d'água", description: "Aplique texto ou logotipo em imagens sem upload", icon: Images, color: "text-cyan-400", category: "Arquivos", keywords: ["watermark", "logo", "marca", "imagem"] },
   { href: "/favicon", title: "Gerador de Favicon", label: "Favicon", description: "Crie um kit de favicons por imagem, emoji ou texto", icon: FileStack, color: "text-orange-400", category: "Frontend", keywords: ["favicon", "ico", "apple touch", "manifest"] },

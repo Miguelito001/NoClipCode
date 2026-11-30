@@ -8,7 +8,7 @@ Anteriormente conhecido como **EncodeHub**, o projeto passou por um rebranding c
 
 ## Funcionalidades
 
-O NoClipCode reúne **58 ferramentas** organizadas por categoria.
+O NoClipCode reúne **59 ferramentas** organizadas por categoria.
 
 ### Arquivos
 
@@ -82,6 +82,7 @@ Consulte também o [`PRIVACY_CONTRACT.md`](PRIVACY_CONTRACT.md), o contrato perm
 
 ### Rede
 
+- **Meu sistema** — Veja sistema operacional, navegador, hardware disponível, tela, IP público e região aproximada. Os dados locais permanecem no navegador; ao abrir a ferramenta, IP e região são consultados no `ipwho.is`.
 - **Calculadora chmod** — Calcule permissões de arquivos Linux em octal e simbólico.
 - **Calculadora CIDR** — Calcule range de IPs, máscara e hosts a partir de notação CIDR.
 - **HTTP Status Codes** — Referência rápida e pesquisável de códigos de status HTTP.

@@ -18,7 +18,7 @@ export default function PrivacyPage() {
             Política de Privacidade
           </h1>
           <p className="mt-3 text-sm text-muted-foreground">
-            NoClipCode + NoClipExtension · Última atualização: 6 de setembro de 2026
+            NoClipCode + NoClipExtension · Última atualização: 30 de novembro de 2026
           </p>
         </div>
 
@@ -167,6 +167,19 @@ export default function PrivacyPage() {
               O NoClipCode e a NoClipExtension podem fornecer links para serviços externos, como
               repositórios de código ou páginas de terceiros. Ao acessar esses serviços, aplicam-se
               também as políticas de privacidade dos respectivos provedores.
+            </p>
+            <H3>Consulta de IP em “Meu sistema”</H3>
+            <p>
+              Ao abrir a ferramenta <Code>/meu-sistema</Code>, o navegador faz automaticamente uma
+              requisição HTTPS direta ao serviço <strong className="text-foreground">ipwho.is</strong>.
+              O serviço recebe o endereço IP necessário para responder e retorna IP público, tipo de IP,
+              país, estado/região, cidade aproximada, provedor, organização e ASN. A localização é uma
+              estimativa baseada no IP e pode não corresponder à localização física do usuário.
+            </p>
+            <p>
+              O NoClipCode não acrescenta à requisição informações locais de hardware, tela, navegador
+              ou conteúdo inserido pelo usuário, e não persiste a resposta. O tratamento realizado pelo
+              serviço externo segue a <a className="text-primary underline underline-offset-4" href="https://ipwhois.io/privacy" target="_blank" rel="noreferrer">política de privacidade do ipwho.is</a>.
             </p>
           </Section>
 

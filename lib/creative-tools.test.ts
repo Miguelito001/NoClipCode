@@ -1,5 +1,5 @@
 import{describe,it,expect}from"vitest";import{aspectRatio,boxShadowCss,clampCrop,extractPalette,faviconFiles,faviconSnippet,gradientCss,markdownTable,pdfWatermarkPosition,positionedBox,qrEmail,qrEvent,qrGeo,qrPhone,qrSms,qrVCard,qrWifi,slugify}from"./creative-tools";import{tools}from"./tools";
-describe("catálogo",()=>{it("mantém exatamente 58 ferramentas",()=>expect(tools).toHaveLength(58))});
+describe("catálogo",()=>{it("mantém exatamente 59 ferramentas",()=>expect(tools).toHaveLength(59))});
 describe("crop",()=>{it("limita coordenadas e proporção",()=>expect(clampCrop({x:90,y:90,width:50,height:60},100,100,1)).toEqual({x:50,y:50,width:50,height:50}))});
 describe("watermark",()=>{it("calcula posição e escala",()=>expect(positionedBox({width:100,height:80},{width:20,height:10},"bottom-right",5)).toEqual({x:75,y:65}))});
 describe("favicon",()=>{it("gera tamanhos, nomes e snippet",()=>{expect(faviconFiles()).toContain("favicon-512x512.png");expect(faviconSnippet()).toContain("apple-touch-icon")})});
