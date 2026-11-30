@@ -184,12 +184,14 @@ export default function MeuSistemaPage() {
       title="Meu sistema"
       description="Veja o que este navegador informa sobre seu dispositivo, tela e conexão."
       processingNotice={
-        <p className="inline-flex max-w-3xl items-start gap-2 text-xs leading-5 text-amber-300">
+        <div className="flex max-w-3xl items-start gap-2 text-xs leading-5 text-amber-300">
           <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          Os dados do dispositivo são lidos localmente. Ao abrir esta página, seu IP é consultado no
-          <a className="underline underline-offset-2" href="https://ipwho.is/" target="_blank" rel="noreferrer">ipwho.is</a>
-          para identificar IP público e região aproximada; nada é armazenado pelo NoClipCode.
-        </p>
+          <p>
+            Os dados do dispositivo são lidos localmente. Ao abrir esta página, seu IP é consultado no{" "}
+            <a className="underline underline-offset-2" href="https://ipwho.is/" target="_blank" rel="noreferrer">ipwho.is</a>{" "}
+            para identificar IP público e região aproximada; nada é armazenado pelo NoClipCode.
+          </p>
+        </div>
       }
     >
       <div className="space-y-6">
