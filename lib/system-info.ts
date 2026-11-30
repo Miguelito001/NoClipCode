@@ -73,6 +73,31 @@ export function formatBytesApprox(gigabytes?: number): string {
     : NOT_AVAILABLE;
 }
 
+export function formatRegion(region: string, code: string): string {
+  if (region === NOT_AVAILABLE) return NOT_AVAILABLE;
+  return code !== NOT_AVAILABLE && code.toLocaleLowerCase() !== region.toLocaleLowerCase()
+    ? `${region} (${code})`
+    : region;
+}
+
+export const PUBLIC_NETWORK_ENDPOINT = "https://ipwho.is/?fields=ip,success,message,type,country,country_code,region,region_code,city,connection&lang=pt-BR";
+
+export async function fetchPublicNetwork(
+  fetcher: typeof fetch = fetch,
+  signal?: AbortSignal,
+): Promise<PublicNetworkInfo> {
+  try {
+    const response = await fetcher(PUBLIC_NETWORK_ENDPOINT, { signal, cache: "no-store" });
+    if (!response.ok) throw new Error(`Serviço de rede indisponível (HTTP ${response.status}).`);
+    return normalizePublicNetwork(await response.json());
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error("A consulta de rede demorou demais.");
+    }
+    throw error;
+  }
+}
+
 export function normalizePublicNetwork(value: unknown): PublicNetworkInfo {
   if (!value || typeof value !== "object") throw new Error("Resposta de rede inválida.");
   const data = value as Record<string, unknown>;

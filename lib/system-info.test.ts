@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   NOT_AVAILABLE,
   buildSystemReport,
+  fetchPublicNetwork,
+  formatRegion,
   detectBrowser,
   detectOS,
   formatBytesApprox,
@@ -108,5 +110,35 @@ describe("buildSystemReport", () => {
     expect(report).toContain("Sistema: Windows 10/11");
     expect(report).not.toContain("Arquitetura");
     expect(report).toContain("Localização aproximada pelo IP.");
+  });
+});
+
+describe("formatRegion", () => {
+  it("combina estado e sigla", () => expect(formatRegion("São Paulo", "SP")).toBe("São Paulo (SP)"));
+  it("não duplica a sigla", () => expect(formatRegion("SP", "SP")).toBe("SP"));
+  it("preserva o fallback", () => expect(formatRegion(NOT_AVAILABLE, NOT_AVAILABLE)).toBe(NOT_AVAILABLE));
+});
+
+describe("fetchPublicNetwork", () => {
+  it("consulta somente o endpoint e os campos autorizados", async () => {
+    let requested = "";
+    const result = await fetchPublicNetwork(async (input) => {
+      requested = String(input);
+      return new Response(JSON.stringify({ success: true, ip: "203.0.113.10", region: "São Paulo" }));
+    });
+
+    expect(requested).toBe("https://ipwho.is/?fields=ip,success,message,type,country,country_code,region,region_code,city,connection&lang=pt-BR");
+    expect(result.ip).toBe("203.0.113.10");
+  });
+
+  it("rejeita erro HTTP sem aceitar dados parciais", async () => {
+    await expect(fetchPublicNetwork(async () => new Response("indisponível", { status: 429 })))
+      .rejects.toThrow("Serviço de rede indisponível (HTTP 429).");
+  });
+
+  it("traduz cancelamento por timeout", async () => {
+    const error = new DOMException("aborted", "AbortError");
+    await expect(fetchPublicNetwork(async () => { throw error; }))
+      .rejects.toThrow("A consulta de rede demorou demais.");
   });
 });

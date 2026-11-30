@@ -7,9 +7,10 @@ interface ToolPageProps {
   title: string;
   description: string;
   children: ReactNode;
+  processingNotice?: ReactNode;
 }
 
-export function ToolPage({ title, description, children }: ToolPageProps) {
+export function ToolPage({ title, description, children, processingNotice }: ToolPageProps) {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -19,7 +20,9 @@ export function ToolPage({ title, description, children }: ToolPageProps) {
             <div>
               <h1 className="text-3xl font-bold text-foreground mb-2">{title}</h1>
               <p className="text-muted-foreground">{description}</p>
-              <div className="mt-3"><LocalProcessingBadge /></div>
+              <div className="mt-3">
+                {processingNotice === undefined ? <LocalProcessingBadge /> : processingNotice}
+              </div>
             </div>
             <ShareButton />
           </div>
